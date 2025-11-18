@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Nicholas Lam</title>
+		<link rel="stylesheet" href="index.css">
+		<script src="index.js" defer></script>
+	</head>
+
+	<body>
+		<header>
+			<div id="head-name" class="gradient-text">
+				Nicholas Lam
+			</div>
+			<div id="head-buttons">
+				Placeholder
+			</div>
+		</header>
+		<div id="float-body">
+			<div id="float-head">
+				<button>Welcome</button>
+				<button>About Me</button>
+				<button>Projects</button>
+				<button>Contact Me</button>
+			</div>
+			<div id="float-content">
+				<div id="welcome">
+					<h1>Nicholas Lam</h1>
+					<h2>Welcome, I am a Software Engineering Graduate</h2>
+				</div>
+				<div id="about-me">
+					<h2>About Me</h2>
+					<p>
+						I am a software engineering graduate with experience developing in Python. Oddly, I completed an internship
+						involving robotics, computer vision, electrical and PLC systems, and many other aspects of automation. 
+					</p>
+					<p>
+						I am developing this website to help grow my skills in software and to provide a place to present my growing 
+						passions for coding and robotics. 
+					</p>
+				</div>
+				<div id="projects">
+					as
+				</div>
+				<div id="contact-me">
+          <h2>Contact Me</h2>
+          <p>Email: nick40831@hotmail.com</p>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+
+<style>
+	header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 10px 30px;
+		background-color: rgb(39, 49, 154);
+		box-sizing: border-box;
+	}
+
+	body {
+		font-family: Arial, sans-serif;
+		margin: 0;
+		background-color: rgb(5, 10, 38);
+	}
+
+	#float-body {
+		margin: 150px;
+		margin-top: 75px;
+		display: flex;
+		flex-direction: column;
+		border-radius: 10px;
+		background-color: rgb(61, 75, 90);
+	}
+
+	#float-head {
+		padding: 10px;
+		display: flex;
+		gap: 25px;
+		justify-content: center;
+		border-top-left-radius: 10px;
+		border-top-right-radius: 10px;
+		background-color: gray;
+	}
+
+	#float-head button {
+		padding: 5px 20px;
+		border-radius: 5px;
+	}
+
+	#float-content {
+		padding:20px;
+	}
+
+	#float-content div {
+		height: 50vh;
+	}
+
+	.gradient-text {
+		background-image: linear-gradient(to right, #2a8fb0, #4aef41); 
+		-webkit-background-clip: text; 
+		color: transparent; 
+	}
+</style>
