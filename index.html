@@ -6,6 +6,7 @@
 		<title>Nicholas Lam</title>
 		<link rel="stylesheet" href="index.css">
 		<script src="index.js" defer></script>
+		<script src="https://cdn.plot.ly/plotly-3.1.0.min.js" charset="utf-8"></script>
 	</head>
 
 	<body>
@@ -19,10 +20,10 @@
 		</header>
 		<div id="float-body">
 			<div id="float-head">
-				<button>Welcome</button>
-				<button>About Me</button>
-				<button>Projects</button>
-				<button>Contact Me</button>
+				<button><a href="#welcome">Welcome</a></button>
+				<button><a href="#about-me">About Me</a></button>
+				<button><a href="#projects">Projects</a></button>
+				<button><a href="#contact-me">Contact Me</a></button>
 			</div>
 			<div id="float-content">
 				<div id="welcome">
@@ -41,11 +42,49 @@
 					</p>
 				</div>
 				<div id="projects">
-					as
+					<h2>Projects</h2>
+					<h2>Widgets</h2>
+					<div id="widget-list">
+						<div class="widget">
+							<a href="#widget-display" id="weatherLink" onclick="loadWeather()">
+								<h3>Weather API Page</h3>
+							</a>
+							<p>
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+								A small implementation of the Open-Metro API. Aimed to introduce utilizing API calls and managing JSON objects.
+							</p>
+						</div>
+						<div class="widget">
+							<a href="#widget-display" id="calcLink" onclick="loadCalc()">
+								<h3>Calculator Page</h3>
+							</a>
+							<p>From the Odin-Project, learning how to develop HTML and JS tools.</p>
+						</div>
+						<div class="widget">
+							<a id="pomoLink" onclick="loadCalc()">
+								<h3>Pomodoro Timer</h3>
+							</a>
+							<p>Description of project 3.</p>
+						</div>
+						<div class="widget">
+							<h3>Project 4</h3>
+							<p>Description of project 4.</p>
+						</div>
+					</div>
+					<div id="widget-display">
+						<p> Select a Widget from the list to play around!</p>
+					</div>
 				</div>
 				<div id="contact-me">
-          <h2>Contact Me</h2>
-          <p>Email: nick40831@hotmail.com</p>
+					<h2>Contact Me</h2>
+					<p>Email: nick40831@hotmail.com</p>
 				</div>
 			</div>
 		</div>
@@ -53,6 +92,74 @@
 </html>
 
 <style>
+	:root {
+		/* Base Backgrounds */
+		--bg-dark: #0A1A2F;
+		--bg-body: #112840;
+		--bg-header: #0D2037;
+
+		/* Text Colors */
+		--text-primary: #E6EEF5;
+		--text-secondary: #B7C5D3;
+
+		/* Headings (5 levels) */
+		--h1-color: #FFFFFF;
+		--h2-color: #E6EEF5;
+		--h3-color: #D3DFEA;
+		--h4-color: #B7C5D3;
+		--h5-color: #9AA9B8;
+
+		/* Buttons */
+		--btn-bg: #1C3B5F;
+		--btn-bg-active: #4DA3FF;
+		--btn-text: #E6EEF5;
+
+		/* Accents */
+		--accent: #4DA3FF;
+		--accent-border: #77B9FF;
+
+		/* Body border subtle */
+		--body-border: #1D3A56; 
+
+		scroll-behavior: smooth;
+	}
+
+	p {
+		color: var(--text-primary)
+	}
+
+	h1 {
+		color: var(--h1-color);
+	}
+
+	h2 {
+		color: var(--h2-color);
+	}
+
+	h3 {
+		color: var(--h3-color);
+	}
+
+	h4 {
+		color: var(--h4-color);
+	}
+
+	h5 {
+		color: var(--h5-color);
+	}
+
+	::-webkit-scrollbar {
+		width: 0px;
+		background: transparent;
+	}
+
+	button {
+		background-color: var(--bg-body);
+		color: var(--btn-text);
+		border: 2px var(--body-border) solid;
+		border-radius: 5px;
+	}
+
 	header {
 		position: fixed;
 		top: 0;
@@ -61,15 +168,23 @@
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
+		align-items: center;
 		padding: 10px 30px;
-		background-color: rgb(39, 49, 154);
+		background-color: var(--bg-header);
 		box-sizing: border-box;
+		z-index: 999;
+	}
+
+	#head-name {
+		font-size: x-large;
+		font-weight: bold;
 	}
 
 	body {
 		font-family: Arial, sans-serif;
 		margin: 0;
-		background-color: rgb(5, 10, 38);
+		color: var(--text-primary);
+		background-color: var(--bg-dark);
 	}
 
 	#float-body {
@@ -78,7 +193,8 @@
 		display: flex;
 		flex-direction: column;
 		border-radius: 10px;
-		background-color: rgb(61, 75, 90);
+		background-color: var(--bg-body);
+		border: 2px var(--body-border) solid;
 	}
 
 	#float-head {
@@ -86,22 +202,20 @@
 		display: flex;
 		gap: 25px;
 		justify-content: center;
-		border-top-left-radius: 10px;
-		border-top-right-radius: 10px;
-		background-color: gray;
+		border-radius: 10px;
+		background-color: var(--bg-header);
+		border-bottom: 2px var(--body-border) solid;
 	}
 
 	#float-head button {
 		padding: 5px 20px;
-		border-radius: 5px;
+		font-size: 18px;
+		min-height: 40px;
+		min-width: 140px;
 	}
 
 	#float-content {
 		padding:20px;
-	}
-
-	#float-content div {
-		height: 50vh;
 	}
 
 	.gradient-text {
@@ -109,4 +223,140 @@
 		-webkit-background-clip: text; 
 		color: transparent; 
 	}
+
+	#widget-list {
+		display: flex;
+		flex-direction: row;
+		overflow-x: auto;
+		overflow-y: hidden;
+		max-height: 350px;
+		gap: 20px;
+		padding: 30px;
+	}
+
+	.widget {
+		display: flex;
+		flex-direction: column;
+		min-width: 300px;
+		padding: 20px;
+		border: 2px black solid;
+	}
+
+	.widget a {
+		justify-items: center;
+	}
+
+	.widget p {
+		overflow-x: hidden;
+		overflow-y: auto;
+		max-height: 100%;
+	}
+
+	#widget-display {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		text-align: center;
+		margin: 0;
+		padding: 20px;
+		border: 2px black solid;
+	}
+	
+	#welcome {
+		scroll-margin-top: 100px;
+	}
+
+	#about-me {
+		scroll-margin-top: 100px;
+	}
+
+	#projects {
+		scroll-margin-top: 100px;
+	}
+
+	#contact-me {
+		scroll-margin-top: 100px;
+	}
+
+	#plot {
+		scroll-margin-top: 100px;
+	}
 </style>
+
+<script>
+	function loadWeather() {
+		fetch('weather.html')
+		.then(response => {
+			if (!response.ok) {
+			throw new Error('Failed to load content');
+			}
+			return response.text();
+		})
+		.then(data => {
+			const display = document.getElementById('widget-display');
+			display.innerHTML = data;
+			getWeather();
+		})
+		.catch(error => {
+			console.error('Error loading content:', error);
+		});
+	}
+
+	function generateWeatherPlot(data) {
+		if (data && data.hourly && data.hourly.time && data.hourly.temperature_2m) {
+			const date = data.hourly.time.map(timestamp => {
+				return new Date(timestamp).toLocaleString(); 
+			});
+
+			const temperatures = data.hourly.temperature_2m;
+
+			const plot = document.getElementById("weatherPlot");
+
+			const trace = {
+				x: date,
+				y: temperatures,
+				type: 'scatter',
+				mode: 'lines+markers',
+				name: 'Temperature (°C)',
+			};
+
+			const layout = {
+				title: 'Temperature Over Time',
+				xaxis: { 
+					title: 'Date', 
+				},
+				yaxis: { title: 'Temperature (°C)' }
+			};
+
+			const plotData = [trace];
+
+			Plotly.newPlot(plot, plotData, layout);  
+			
+			plot.scrollIntoView()
+			
+			console.log('Times:', date);
+			console.log('Temperatures:', temperatures);
+		} else {
+			console.error('Unexpected API response format:', data);
+		}
+	}
+			
+	// https://api.open-meteo.com/v1/forecast?latitude=51.0501&longitude=-114.0853&hourly=temperature_2m&timezone=auto&format=json&timeformat=unixtime
+	function getWeather(lat = 51.0501, lon = -114.0853) {
+		const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m&timezone=auto`;
+
+		fetch(apiUrl)
+		.then(response => {
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+			return response.json();    
+		})
+		.then(data => {
+			generateWeatherPlot(data);
+		})
+		.catch(error => {
+			console.error('There has been a problem with your fetch operation:', error);
+		});
+	}
+</script>
